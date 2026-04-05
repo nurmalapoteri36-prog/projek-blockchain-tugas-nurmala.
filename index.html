@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Blockchain - Nurmala poteri</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #0f0c29; color: #00ff00; padding: 20px; }
+        .box { border: 2px solid #00ff00; padding: 20px; border-radius: 10px; background: rgba(0,255,0,0.05); }
+        h2 { color: #00d2ff; border-bottom: 1px solid #00d2ff; padding-bottom: 10px; }
+        .label { color: #fff; font-weight: bold; }
+        pre { background: #1e1e1e; color: #ce9178; padding: 15px; border-left: 5px solid #00ff00; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>BLOCKCHAIN DIGITAL NOTARY SYSTEM</h2>
+        <p><span class="label">Penyusun:</span> Nurmala poteri</p>
+        <p><span class="label">Skenario:</span> Implementasi Smart Contract Terdesentralisasi</p>
+        <p><span class="label">Konsensus:</span> Proof of Work (PoW)</p>
+        <p><span class="label">Status:</span> DEPLOYED ON REMIX VM</p>
+        
+        <hr color="#00ff00">
+        
+        <h3>SMART CONTRACT CODE (.SOL):</h3>
+        <pre>
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract CatatanKampus {
+    string public pesan;
+
+    function tulisPesan(string memory _pesanBaru) public {
+        pesan = _pesanBaru;
+    }
+}
+        </pre>
+        <p align="right"><i>Verified by Blockchain Protocol v2.0.26</i></p>
+
+<div style="padding: 20px; background: #e3f2fd; border: 2px solid #2196f3; margin: 10px; border-radius: 8px; font-family: sans-serif;">
+    <h3 style="margin-top:0;">Sistem Blockchain Nurmala</h3>
+    <input type="text" id="dataInput" placeholder="Isi data transaksi..." style="padding: 8px; width: 200px;">
+    <button onclick="tambahData()" style="padding: 8px 15px; background: #2196f3; color: white; border: none; border-radius: 4px; cursor: pointer;">Tambah Block Baru</button>
+    <p id="status" style="font-weight: bold; color: green; margin-top: 10px;"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+    class Block {
+        constructor(index, timestamp, data, previousHash = '') {
+            this.index = index;
+            this.timestamp = timestamp;
+            this.data = data;
+            this.previousHash = previousHash;
+            this.hash = this.calculateHash();
+        }
+        calculateHash() {
+            return CryptoJS.SHA256(this.index + this.previousHash + this.timestamp + JSON.stringify(this.data)).toString();
+        }
+    }
+
+    class Blockchain {
+        constructor() {
+            this.chain = [this.createGenesisBlock()];
+        }
+        createGenesisBlock() {
+            return new Block(0, "01/01/2026", "Genesis Block", "0");
+        }
+        getLatestBlock() {
+            return this.chain[this.chain.length - 1];
+        }
+        addBlock(newData) {
+            const prevBlock = this.getLatestBlock();
+            const newBlock = new Block(this.chain.length, new Date().toLocaleString(), newData, prevBlock.hash);
+            this.chain.push(newBlock);
+            console.log("Blockchain Update:", this.chain);
+        }
+    }
+
+    const sistemBlockchainNurmala = new Blockchain();
+
+    function tambahData() {
+        const input = document.getElementById('dataInput');
+        if(input.value) {
+            sistemBlockchainNurmala.addBlock({ data: input.value });
+            document.getElementById('status').innerText = "✅ Block #" + (sistemBlockchainNurmala.chain.length - 1) + " Berhasil Ditambahkan!";
+            input.value = ""; // Kosongkan input
+        } else {
+            alert("Isi datanya dulu!");
+        }
+    }
+</script>    </div>
+</body>
+</html>
